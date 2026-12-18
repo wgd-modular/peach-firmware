@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/wgd-modular/peach-firmware/compare/v0.3.0...v0.4.0) (2026-12-18)
+
+
+### Features
+
+* Add open voicings and a root and 5th chord to Banana ([#14](https://github.com/wgd-modular/peach-firmware/issues/14)) ([8ef4a02](https://github.com/wgd-modular/peach-firmware/commit/8ef4a02d42d4722c0d80d89a4edd4915e6982bee))
+
 ## [0.3.0](https://github.com/wgd-modular/peach-firmware/compare/v0.2.0...v0.3.0) (2026-11-24)
 
 
