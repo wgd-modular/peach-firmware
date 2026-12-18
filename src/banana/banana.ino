@@ -2,7 +2,7 @@
   Banana for Peach
   ================
   Hagiwo's chord VCO, the firmware of WGD Modular's Banana module, on Peach.
-  Four voices play one of eight chords in eight open voicings, with or without
+  Four voices play one of nine chords in eight open voicings, with or without
   a fifth voice that adds the root as a bass note. All voices play the same
   wave, one of eight.
 
@@ -10,7 +10,7 @@
   1 V/Oct CV            A5  pitch
   Frequency pot         A1  coarse pitch, fully left = C1 at 0 V
   Detune pot            A2  inversion, 16 steps
-  OSC 2 Level pot + CV  A3  chord, 8 steps
+  OSC 2 Level pot + CV  A3  chord, 9 steps
   Wave button           D8  next wave, saved in EEPROM
   Out                   A0  DAC
 
@@ -63,7 +63,8 @@ const int SETTING_ADDRESS = 0;
 const uint8_t SETTING_BASE = 0xB0;
 
 // Semitones above the root of the four chord voices.
-const uint8_t CHORDS[8][4] = {
+const int CHORD_COUNT = 9;
+const uint8_t CHORDS[CHORD_COUNT][4] = {
   { 0, 4, 7, 12 },  // major
   { 0, 4, 7, 11 },  // major 7th
   { 0, 4, 7, 14 },  // major add 9
@@ -71,6 +72,7 @@ const uint8_t CHORDS[8][4] = {
   { 0, 3, 7, 14 },  // minor add 9
   { 0, 3, 7, 10 },  // minor 7th
   { 0, 3, 7, 12 },  // minor
+  { 0, 7, 7, 12 },  // root and 5th
   { 0, 0, 0, 0 },   // root only
 };
 
@@ -584,7 +586,7 @@ void setup() {
   }
 
   inversionIndex = stepOf(readPot(A2), -1, 16);
-  chordIndex = stepOf(readPot(A3), -1, 8);
+  chordIndex = stepOf(readPot(A3), -1, CHORD_COUNT);
   updateVoices();
 
   //DAC setting
@@ -614,7 +616,7 @@ void loop() {
   lastRead = now;
 
   inversionIndex = stepOf(readPot(A2), inversionIndex, 16);
-  chordIndex = stepOf(readPot(A3), chordIndex, 8);
+  chordIndex = stepOf(readPot(A3), chordIndex, CHORD_COUNT);
   if (buttonPressed()) {
     selectedWave = (selectedWave + 1) % WAVES;
     EEPROM.update(SETTING_ADDRESS, SETTING_BASE + selectedWave);
